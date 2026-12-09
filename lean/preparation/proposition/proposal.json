@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite connected simple undirected graph and let $r,k$ be integers with $r\\ge 0$ and $1\\le k\\le |V|$. Suppose every vertex has degree $r$ and $G$ has at least $k$ medico vertices.",
+      "id": "finite-regular",
+      "lean_fragment": "∀ (V : Type u) [Finite V] (G : SimpleGraph V) (r k : ℕ),\n    G.Connected →\n    1 ≤ k →\n    k ≤ Nat.card V →\n    (∀ v : V, (G.neighborSet v).ncard = r) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For vertices $a,b\\in V$, let $I_G(a,b)$ be the set of vertices on shortest paths from $a$ to $b$.",
+      "id": "shortest-path-interval",
+      "lean_fragment": "def RegularKMedianGraph.Between {V : Type u} (G : SimpleGraph V) (a b z : V) : Prop :=\n  G.dist a z + G.dist z b = G.dist a b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex $\\mu$ is a medico if $I_G(\\mu,x)\\cap I_G(\\mu,y)\\cap I_G(x,y)$ consists of exactly one vertex for every $x,y\\in V$.",
+      "id": "medico-definition",
+      "lean_fragment": "def RegularKMedianGraph.Medico {V : Type u} (G : SimpleGraph V) (μ : V) : Prop :=\n  ∀ x y : V, ∃! z : V,\n    RegularKMedianGraph.Between G μ x z ∧\n    RegularKMedianGraph.Between G μ y z ∧\n    RegularKMedianGraph.Between G x y z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $G$ has at least $k$ medico vertices.",
+      "id": "distinct-medicos",
+      "lean_fragment": "(∃ medicos : Fin k ↪ V, ∀ i : Fin k, RegularKMedianGraph.Medico G (medicos i)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cube $Q_r$ has vertex set $\\{0,1\\}^r$ and edges between strings differing in exactly one coordinate. In particular, $Q_0$ has one vertex.",
+      "id": "cube",
+      "lean_fragment": "def RegularKMedianGraph.cube (r : ℕ) : SimpleGraph (Fin r → Bool) where\n  Adj a b := ∃! i : Fin r, a i ≠ b i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $G$ be isomorphic to the $r$-dimensional hypercube $Q_r$?",
+      "id": "isomorphism",
+      "lean_fragment": "Nonempty (G ≃g RegularKMedianGraph.cube r)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f10b45769cd73ecd6361428d00e043b800c8f484",
+  "reading": {
+    "en": {
+      "contribution": "The proposition records the full graph isomorphism question with finite connected simple graphs, positive k and all nonnegative degrees. The checked literature leaves the induced-K₂,₃-containing case unresolved.",
+      "credit": "Meilin Yan, Yan-Ting Xie, Zhaoman Huang and Shou-Jun Xu posed Problem 5.1 in arXiv:2612.06800v1 (4 Dec 2026), §5, p. 13. Hellmuth and Thekkumpadan Puthiyaveedu introduced k-median graphs (arXiv:2304.06453v1, 13 Apr 2023, Definition 3.1). Mulder proved the regular median case (J. Graph Theory 4 (1980), 107–110). Yan et al. Theorem 1.3 proves the induced-K₂,₃-free case.",
+      "motivation": "Theorem 1.3 of the 2026 preprint extends Mulder’s regular median graph characterization to finite regular k-median graphs without an induced K₂,₃. Problem 5.1 asks whether regularity and the medico condition suffice in general.",
+      "statement": "Let $G=(V,E)$ be a finite connected simple undirected graph and let $r,k$ be integers with $r\\ge 0$ and $1\\le k\\le |V|$. Suppose every vertex has degree $r$ and $G$ has at least $k$ medico vertices. Must $G$ be isomorphic to the $r$-dimensional hypercube $Q_r$?",
+      "title": "Yan–Xie–Huang–Xu Problem 5.1 on regular k-median graphs and hypercubes"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题保留所有正整数 k、非负度数 r 以及有限连通无向简单图的完整同构问题。已核对文献尚未覆盖含诱导 K₂,₃ 的情形。",
+      "credit": "Meilin Yan、Yan-Ting Xie、Zhaoman Huang、Shou-Jun Xu 在 arXiv:2612.06800v1（2026-12-04）第 13 页提出问题 5.1。Hellmuth 与 Thekkumpadan Puthiyaveedu 在 arXiv:2304.06453v1 定义 3.1 引入 k-中值图。Mulder 于 1980 年证明有限正则中值图情形，Yan 等人在定理 1.3 证明不含诱导 K₂,₃ 的情形。",
+      "motivation": "2026 年论文定理 1.3 将 Mulder 的正则中值图刻画推广至不含诱导 K₂,₃ 的有限正则 k-中值图。问题 5.1 询问能否去掉该禁图条件。",
+      "statement": "设 $G=(V,E)$ 为有限连通无向简单图，整数 $r,k$ 满足 $r\\ge 0$ 与 $1\\le k\\le |V|$。若每个顶点的度数均为 $r$，且 $G$ 至少有 $k$ 个中值一致顶点（medico），则 $G$ 是否必与 $r$ 维超立方体 $Q_r$ 同构？",
+      "title": "Yan 等人的问题 5.1：有限正则 k-中值图是否都是超立方体"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-014215-1DD0-RegularKMedianGraphsHypercube",
+  "review_scope": {
+    "boundary_cases": "r = 0, r = 1, k = 1, k = |V|, and coinciding vertices in the medial triple are included. Empty vertices violate 1≤k≤|V|.",
+    "correspondence": {
+      "conclusion": "Existence of a graph isomorphism to Q_r.",
+      "correspondence": "For finite connected graphs the natural graph distance agrees with shortest-path length. Unique interval intersection is exactly the all-pairs medico condition. The embedding represents distinct medico vertices and the graph isomorphism is the stated conclusion.",
+      "definitions": "The interval, medico, and cube definitions appear on pp. 1–2 and 4. All match the frozen Lean definitions.",
+      "hypotheses": "Finite V, simple undirected graph, connected G, r≥0, 1≤k≤|V|, degree r at every vertex and an embedding selecting k medico vertices.",
+      "reviewer": "site-review-tQhrLVixfUTorzKb6cfD9YHCUkQvCEB96Ms0ADDZLDI",
+      "scope": "Problem 5.1 is the full regular k-median question for positive k. Theorem 1.3 covers induced-K₂,₃-free graphs. The remaining cases have an induced K₂,₃. The fixed TrureTuring declaration convex_subgraph_has_medico at 63185f022feaf2e0fd83ec4ad53ca657f4ea77f2 concerns inheritance of a medico by nonempty convex subgraphs and does not supply a regular-graph classification.",
+      "source_statement": "arXiv:2612.06800v1, §5, printed and PDF p. 13, Problem 5.1: Is every finite r-regular k-median graph isomorphic to Q_r?"
+    },
+    "dependencies": "Frozen Target.lean SHA-256 1248e82679c50de0be92d461079f34ea9e3ed568479591ad795d3261faf148c4 elaborated independently with Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and autoImplicit=false. Imports Mathlib.Combinatorics.SimpleGraph.Metric and Mathlib.Data.Set.Card.",
+    "domains": "Arbitrary finite vertex types, simple undirected graphs, natural r and k. The paper explicitly includes Q_0 and connectedness follows from a medico; positive k ensures nonempty vertex set.",
+    "nonvacuity": "The singleton is a 0-regular 1-median graph. Hypercubes themselves are finite regular median graphs, hence satisfy the assumptions for all positive k up to their order.",
+    "preparer": "site-publication-f10b45769cd73ecd6361428d00e043b800c8f484",
+    "reviewer": "site-review-tQhrLVixfUTorzKb6cfD9YHCUkQvCEB96Ms0ADDZLDI",
+    "source_sha256": "55edee6cbc17b0d28df3622a2a44868de089fc321876a797f153fb49ec486fdd",
+    "target_digest": "1248e82679c50de0be92d461079f34ea9e3ed568479591ad795d3261faf148c4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Meilin Yan",
+      "Yan-Ting Xie",
+      "Zhaoman Huang",
+      "Shou-Jun Xu"
+    ],
+    "locator": "arXiv:2612.06800v1, §5, printed p. 13, Problem 5.1. See §1, pp. 1–2, and §2, pp. 4–5, for the cube, medico vertices, and graph conventions.",
+    "path": "README.md",
+    "prior_credit": "Marc Hellmuth and Sandhya Thekkumpadan Puthiyaveedu introduced k-median graphs (arXiv:2304.06453v1, Definition 3.1). H. M. Mulder proved the finite regular median graph case (J. Graph Theory 4 (1980), 107–110). Yan, Xie, Huang and Xu proved the case of graphs with no induced K₂,₃ (Theorem 1.3 and §4 of arXiv:2612.06800v1).",
+    "revision": "f10b45769cd73ecd6361428d00e043b800c8f484",
+    "sha256": "55edee6cbc17b0d28df3622a2a44868de089fc321876a797f153fb49ec486fdd"
+  },
+  "source_digest": "55edee6cbc17b0d28df3622a2a44868de089fc321876a797f153fb49ec486fdd",
+  "sources": {
+    "README.md": {
+      "sha256": "55edee6cbc17b0d28df3622a2a44868de089fc321876a797f153fb49ec486fdd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Metric\nimport Mathlib.Data.Set.Card\n\nuniverse u\n\n/-- Membership in the shortest-path interval of a connected graph. -/\ndef RegularKMedianGraph.Between {V : Type u} (G : SimpleGraph V) (a b z : V) : Prop :=\n  G.dist a z + G.dist z b = G.dist a b\n\n/-- A medico has a unique common interval vertex with every pair of vertices. -/\ndef RegularKMedianGraph.Medico {V : Type u} (G : SimpleGraph V) (μ : V) : Prop :=\n  ∀ x y : V, ∃! z : V,\n    RegularKMedianGraph.Between G μ x z ∧\n    RegularKMedianGraph.Between G μ y z ∧\n    RegularKMedianGraph.Between G x y z\n\n/-- The r-cube on binary r-tuples, including the single vertex at r = 0. -/\ndef RegularKMedianGraph.cube (r : ℕ) : SimpleGraph (Fin r → Bool) where\n  Adj a b := ∃! i : Fin r, a i ≠ b i\n  symm := ⟨by\n    intro a b h\n    obtain ⟨i, hi, huniq⟩ := h\n    exact ⟨i, Ne.symm hi, fun j hj => huniq j (Ne.symm hj)⟩⟩\n  loopless := ⟨by\n    rintro a ⟨i, hi, _⟩\n    exact hi rfl⟩\n\n/-- Yan, Xie, Huang and Xu, Problem 5.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type u) [Finite V] (G : SimpleGraph V) (r k : ℕ),\n    G.Connected →\n    1 ≤ k →\n    k ≤ Nat.card V →\n    (∀ v : V, (G.neighborSet v).ncard = r) →\n    (∃ medicos : Fin k ↪ V, ∀ i : Fin k, RegularKMedianGraph.Medico G (medicos i)) →\n    Nonempty (G ≃g RegularKMedianGraph.cube r)\n",
+    "state": "preparing",
+    "target_digest": "1248e82679c50de0be92d461079f34ea9e3ed568479591ad795d3261faf148c4"
+  },
+  "target_id": "proposition"
+}
