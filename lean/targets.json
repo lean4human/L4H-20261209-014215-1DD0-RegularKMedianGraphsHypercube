@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-014215-1DD0-RegularKMedianGraphsHypercube",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G=(V,E)$ be a finite connected simple undirected graph and let $r,k$ be integers with $r\\ge 0$ and $1\\le k\\le |V|$. Suppose every vertex has degree $r$ and $G$ has at least $k$ medico vertices. Must $G$ be isomorphic to the $r$-dimensional hypercube $Q_r$?",
+          "title": "Yan–Xie–Huang–Xu Problem 5.1 on regular k-median graphs and hypercubes",
+          "value": "The answer determines whether regularity and the unique-median condition at a single vertex characterize hypercubes among finite graphs. A counterexample would exhibit a finite regular graph with a medico vertex and an induced K₂,₃."
+        },
+        "zh": {
+          "statement": "设 $G=(V,E)$ 为有限连通无向简单图，整数 $r,k$ 满足 $r\\ge 0$ 与 $1\\le k\\le |V|$。若每个顶点的度数均为 $r$，且 $G$ 至少有 $k$ 个中值一致顶点（medico），则 $G$ 是否必与 $r$ 维超立方体 $Q_r$ 同构？",
+          "title": "Yan 等人的问题 5.1：有限正则 k-中值图是否都是超立方体",
+          "value": "本题决定正则性和单个顶点的唯一中值性质是否足以在有限图中刻画超立方体。若存在反例，该图将同时具有中值一致顶点和一个同构于 $K_{2,3}$ 的诱导子图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Meilin Yan",
+          "Yan-Ting Xie",
+          "Zhaoman Huang",
+          "Shou-Jun Xu"
+        ],
+        "locator": "arXiv:2612.06800v1, §5, printed p. 13, Problem 5.1. See §1, pp. 1–2, and §2, pp. 4–5, for the cube, medico vertices, and graph conventions.",
+        "path": "README.md",
+        "prior_credit": "Marc Hellmuth and Sandhya Thekkumpadan Puthiyaveedu introduced k-median graphs (arXiv:2304.06453v1, Definition 3.1). H. M. Mulder proved the finite regular median graph case (J. Graph Theory 4 (1980), 107–110). Yan, Xie, Huang and Xu proved the case of graphs with no induced K₂,₃ (Theorem 1.3 and §4 of arXiv:2612.06800v1).",
+        "revision": "f10b45769cd73ecd6361428d00e043b800c8f484",
+        "sha256": "55edee6cbc17b0d28df3622a2a44868de089fc321876a797f153fb49ec486fdd"
+      },
+      "state": "preparing",
+      "target_digest": "1248e82679c50de0be92d461079f34ea9e3ed568479591ad795d3261faf148c4"
+    }
+  }
 }
